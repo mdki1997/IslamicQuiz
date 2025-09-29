@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Islamic Quiz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navbar-brand { font-weight: bold; color: #2c5530 !important; }
+        .quiz-container { max-width: 800px; margin: 0 auto; }
+        .question-card { border: none; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); margin-bottom: 20px; }
+        .question-header { background: linear-gradient(135deg, #2c5530 0%, #3d7c42 100%); color: white; border-radius: 10px 10px 0 0; }
+        .option-btn { border: 2px solid #e0e0e0; padding: 15px; margin: 5px 0; text-align: left; background: white; transition: all 0.3s ease; }
+        .option-btn:hover { border-color: #2c5530; background-color: #f8f9fa; }
+        .option-btn.selected { border-color: #2c5530; background-color: #e8f5e9; color: #2c5530; font-weight: bold; }
+        .result-correct { background-color: #d4edda; border-color: #28a745; color: #155724; }
+        .result-incorrect { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .islamic-pattern { background: linear-gradient(135deg, #2c5530 0%, #3d7c42 100%); color: white; padding: 60px 0; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container">
+                <a class="navbar-brand" href="/"><i class="fas fa-mosque me-2"></i>Islamic Quiz</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/Quiz">Take Quiz</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/Scores">My Scores</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/Leaderboard">Leaderboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/About">About</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>@RenderBody()</main>
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 Islamic Quiz. May Allah guide us all to the right path.</p>
+            <p class="small"><i class="fas fa-info-circle me-1"></i>This quiz is for educational purposes. Please consult Islamic scholars for religious guidance.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
